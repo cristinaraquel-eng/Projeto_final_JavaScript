@@ -4,13 +4,13 @@ let pontuacao; // pontuacao acumulada do jogador
 let tamanhoFonte = 16; // tamanho da fonte em pixels no padrao de 16px
 let temaEscuro = false; // false=tema claro e true=tema escuro
 
-// inicio das funcoes==========================================================================
+// inicio das funcoes=======
 
 function principal() {
   // formulario pra identifiaccao
   let form = document.getElementById("form1");
   form.noValidate = true; // desativa as mensagens automaticas do navegador
-  form.onsubmit = validarDados;  // botão "Jogar" chama a validacao
+  form.onsubmit = validarDados; // botao Jogar chama a validacao
 
   // botoes de pedra, papel e tesoura pro usuario escolher
   document.getElementById("btnPedra").onclick = jogarPedra;
@@ -28,14 +28,13 @@ function principal() {
   carregarDados();
 }
 
-// validacao de dados ===========================================================================
 function carregarDados() {
   // getItem recupera o valor salvoe se nao tiver nada salvo ele retorna null
   let nomeSalvo = localStorage.getItem("nome");
 
-  // a pontuacao vai ser salva como texto, por isso o parseInt para fazer o texto virar num e
-  // se nn tiver pontos salvos ele comeca com 0
+  // a pontuacao vai ser salva como texto, por isso o parseInt para fazer o texto virar num e se nn tiver pontos salvos ele comeca com 0
   pontuacao = parseInt(localStorage.getItem("pontuacao")) || 0;
+  // number --> tranforma a string em numero, getItem --> busca a pontuacao pela chave dela, se nn tiver nada retorna null, || 0 --> comeca em 0 se pontuacao=null 
 
   if (nomeSalvo != null) {
     mostrarJogo(nomeSalvo); // se existe um jogador salvo com aquele nome vai direto para a partida
@@ -46,25 +45,26 @@ function carregarDados() {
 }
 
 function salvarPontuacao() {
-  localStorage.setItem("pontuacao", pontuacao); // o localstorage chama o setitem que armazena a chave-par no localStorage
+  localStorage.setItem("pontuacao", pontuacao); // o localstorage que e o armazenamento do navegador chama o setitem que armazena a chave-par no localStorage
+  // setItem("blabla0", blabla1) --> blabla0 e a chave -> onde o valor fica, e blabla1 e a variavel local daqui, o que tiver salvonela no momento e o que sera exibido
+  // localstorage salva td como string, entao o que for exibido e o texto que representa a pontuacao
 }
 
+// essa funcao apaga os dados setados abaixo do jogador atual para o proximo comecar zerado
 function novoJogador() {
-  localStorage.removeItem("nome"); // apaga os dados setados abaixo do jogador atual
-  localStorage.removeItem("pontuacao");
-  pontuacao = 0;
-  document.getElementById("nome").value = "";
-  document.getElementById("resultado").innerHTML = "";
-  mostrarIdentificacao();
+  localStorage.removeItem("nome"); // apaga a chave e o valor que esta nela
+  localStorage.removeItem("pontuacao"); // ctrlC, ctrlV comentario da linha 56
+  pontuacao = 0; // inicia a pontuacao em 0
+  document.getElementById("nome").value = ""; //chama o nome digitado pelo jogador pelo id dele no index e apaga 
+  document.getElementById("resultado").innerHTML = ""; // ctrlC ctrlV comentario da linha 58
+  mostrarIdentificacao(); // chama o formulario de identificacao
 }
 
-// validacao do form=========================================================================================
 function validarDados() {
   let form = document.getElementById("form1");
-  let elementos = form.elements; // lista dos campos do formulário
+  let elementos = form.elements; // lista dos campos do form
 
-  // string vazia limpa mensagens de erro anteriores
-  // e faz o campo voltar a ser considerado válido
+  // string vazia limpa mensagens de erro anteriores e faz o campo voltar a ser considerado valido
   for (let i = 0; i < elementos.length; i++) {
     elementos[i].setCustomValidity("");
   }
@@ -75,7 +75,7 @@ function validarDados() {
   if (form.reportValidity() == true) {
     let nome = document.getElementById("nome").value;
     localStorage.setItem("nome", nome); // salva o nome do jogador
-    salvarPontuacao();                  // salva a pontuacao inicial
+    salvarPontuacao(); // salva a pontuacao inicial
     mostrarJogo(nome);
   }
 
@@ -83,28 +83,26 @@ function validarDados() {
 }
 
 function validarNome() {
-  let campoNome = document.getElementById("nome");
+  let campoNome = document.getElementById("nome"); // pega o que ta armazenado em nome e salva na var campoNome
   let padrao = /^[a-zA-ZáàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇ]{3,}(\s[a-zA-ZáàâãéêíóôõúçÁÀÂÃÉÊÍÓÔÕÚÇ]+)*$/;
 
   // funcao test retorna true se o texto segue o padrao definido na regex
-  if (padrao.test(campoNome.value) == false) {
+  if (padrao.test(campoNome.value) == false) { // so entra nesse if se o padrao nn ta sendo seguido, se tiver nem passa aq
     campoNome.setCustomValidity("O nome deve ter apenas letras e no mínimo 3 letras na primeira palavra");
   }
 }
 
 function mostrarIdentificacao() {
-  // style.display = "none"; --> esconde o elemento "block" mostra
-  document.getElementById("identificacao").style.display = "block";
-  document.getElementById("jogo").style.display = "none";
+  // style.display = "none" --> esconde o elemento "block" mostra
+  document.getElementById("identificacao").style.display = "block";// procura o elemento identificacao e define o display como block ( padrao css do navegador) mostrando ele na tela
+  document.getElementById("jogo").style.display = "none"; // proc o elemento jogo e define o display como none e esconde a secao da partida
 }
 
-// jogo funcionando =================================================================================
-
 function mostrarJogo(nome) {
-  document.getElementById("identificacao").style.display = "none";
-  document.getElementById("jogo").style.display = "block";
+  document.getElementById("identificacao").style.display = "none"; // esconde a parte de se identificar
+  document.getElementById("jogo").style.display = "block"; // mostra a secao da partida / troca o none por block
 
-  // exibe o nome e a pontuação do jogador durante a partida
+  // exibe o nome e a pontuacao do jogador durante a partida
   document.getElementById("nomeJogador").innerHTML = nome;
   document.getElementById("pontuacao").innerHTML = pontuacao;
 }
@@ -124,9 +122,9 @@ function jogarTesoura() {
 
 function jogar(escolhaJogador) {
   let escolhaComputador = sortearJogada();
-  let resultado = verificarResultado(escolhaJogador, escolhaComputador);
+  let resultado = verificarResultado(escolhaJogador, escolhaComputador); // compara as duas e ve quem ganhou
 
-  atualizarPontuacao(resultado);
+  atualizarPontuacao(resultado); // soma os pontos de acordo com o resultado
 
   // mostra na tela o que cada um escolheu e o resultado
   document.getElementById("resultado").innerHTML =
@@ -138,18 +136,16 @@ function jogar(escolhaJogador) {
 function sortearJogada() {
   // vetor com as 3 opcoes--> pos 0, 1, 2
   let opcoes = ["pedra", "papel", "tesoura"];
-  let indice = gerarNumero(0, 2); // sorteia uma posicao do vetor
-  return opcoes[indice]; // retorna o vetor de opcoes com o indice referente ao que foi escolhido
+  let indice = gerarNumero(0, 2); // sorteia uma posicao do vetor 
+  return opcoes[indice]; // retorna o indice referente ao que foi escolhido
 }
 
 function gerarNumero(min, max) {
   return Math.floor(Math.random() * (max + 1 - min)) + min; // formula pra geral numero aleatorio
 }
 
-// parte da pontuacao ============================================================================
-
 function verificarResultado(jogador, computador) { // regras de empate e desempate
-  if (jogador == computador) {
+  if (jogador == computador) { // se escolhas iguais...
     return "empate";
   }
   else if ((jogador == "pedra" && computador == "tesoura") || // opcoes onde o usuario ganha
@@ -173,8 +169,6 @@ function atualizarPontuacao(resultado) { // vitoria --> 3 empate --> 1, se perde
   salvarPontuacao(); // guarda a nova pontuacao no localStorage
   document.getElementById("pontuacao").innerHTML = pontuacao;
 }
-
-// parte de acessibilidade====================================================================================
 
 function aumentarFonte() {
   if (tamanhoFonte < 32) { // limite maximo para nn quebrar a pag
